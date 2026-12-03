@@ -175,3 +175,9 @@
     cursor: not-allowed;
 }
 
+
+
+/* Use the shared premium app typography instead of a separate page font. */
+.ride-page {
+    font-family: inherit;
+}

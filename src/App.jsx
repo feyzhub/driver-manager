@@ -1760,7 +1760,6 @@ function App() {
                     <h1>Driver Manager</h1>
                     <p>Thulusdhoo, Maldives</p>
                 </div>
-                <button className="logout-button" onClick={handleLogout}>Log out</button>
             </header>
 
             <section className="dashboard-welcome">
