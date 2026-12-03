@@ -1,6 +1,7 @@
 
 .ride-page {
     min-height: 100vh;
+    min-height: 100dvh;
     background: #f5f7fb;
     padding: 28px 20px 50px;
     color: #172033;
@@ -112,6 +113,7 @@
 
 .ride-actions {
     display: flex;
+    margin-bottom: 12px;
     gap: 12px;
     justify-content: flex-end;
 }
@@ -138,7 +140,7 @@
 
 @media (max-width: 500px) {
     .ride-page {
-        padding: 20px 14px 35px;
+        padding: 20px 14px calc(140px + env(safe-area-inset-bottom));
     }
 
     .ride-section {

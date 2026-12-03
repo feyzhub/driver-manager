@@ -330,7 +330,7 @@
 
 @media (max-width: 700px) {
     .dashboard-page { padding-bottom: 100px; }
-    .ride-page { padding-bottom: 110px; }
+    .ride-page { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
 }
 
 @media (min-width: 701px) {
