@@ -176,7 +176,7 @@ function DailyAccounts({ session, onBack, onSessionExpired }) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {data.rides.map(ride => (
+                                            {[...data.rides].reverse().map(ride => (
                                                 <tr key={ride.transactionId}>
                                                     <td style={styles.td}>
                                                         <strong>{ride.accountName}</strong>
@@ -963,7 +963,6 @@ function InvoicesPage({ session, onBack, onSessionExpired }) {
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
                                     <strong style={invoiceStyles.invoiceNumber}>{selectedInvoice.invoiceNumber}</strong>
-                                    <div style={invoiceStyles.brand}>DRIVER MANAGER</div>
                                     <h2 style={invoiceStyles.invoiceHeading}>INVOICE</h2>
                                     <div style={invoiceStyles.sub}>Date: {selectedInvoice.invoiceDate}</div>
                                     <div style={invoiceStyles.sub}>Status: {selectedInvoice.status}</div>
@@ -1022,8 +1021,14 @@ function InvoicesPage({ session, onBack, onSessionExpired }) {
                                 <strong style={invoiceStyles.paymentTitle}>For other payment options</strong>
                                 <div style={invoiceStyles.paymentOptions}>Please use below Account details</div>
                                 <div style={invoiceStyles.bankDetails}>
+                                    <strong>BML – Bank of Maldives</strong>
                                     <strong>HUSN FAISAL</strong>
                                     <strong>7701140022101&nbsp;&nbsp; MVR</strong>
+                                </div>
+                                <div style={{ ...invoiceStyles.bankDetails, marginTop: 12 }}>
+                                    <strong>MIB – Maldives Islamic Bank</strong>
+                                    <strong>HUSN FAISAL</strong>
+                                    <strong>90103100745091000&nbsp;&nbsp; MVR</strong>
                                 </div>
                             </div>
 
