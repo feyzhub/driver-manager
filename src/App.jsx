@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 import AddRide from './AddRide';
 
@@ -176,17 +176,7 @@ function DailyAccounts({ session, onBack, onSessionExpired }) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {(data.rides.some(ride => ride.createdAt || ride.createdTimestamp || ride.entryTimestamp || ride.addedAt || ride.timestamp) ? [...data.rides].sort((a, b) => {
-                                                const getAddedTime = ride => {
-                                                    const value = ride.createdAt || ride.createdTimestamp || ride.entryTimestamp || ride.addedAt || ride.timestamp;
-                                                    if (!value) return null;
-                                                    const parsed = typeof value === 'number' ? value : Date.parse(value);
-                                                    return Number.isFinite(parsed) ? parsed : null;
-                                                };
-                                                const aTime = getAddedTime(a);
-                                                const bTime = getAddedTime(b);
-                                                return aTime !== null && bTime !== null ? bTime - aTime : 0;
-                                            }) : [...data.rides].reverse()).map(ride => (
+                                            {[...data.rides].reverse().map(ride => (
                                                 <tr key={ride.transactionId}>
                                                     <td style={styles.td}>
                                                         <strong>{ride.accountName}</strong>
@@ -1385,7 +1375,7 @@ function ServiceAssignmentsPage({ session, onBack, onSessionExpired, onRecordRid
     </main>;
 }
 
-function BottomNavigation({ currentPage, onNavigate }) {
+function BottomNavigation({ currentPage, onNavigate, theme, setTheme }) {
     const items = [
         { id: 'dashboard', label: 'Home', symbol: '⌂' },
         { id: 'add-ride', label: 'Add Ride', symbol: '+' },
@@ -1395,6 +1385,16 @@ function BottomNavigation({ currentPage, onNavigate }) {
     ];
 
     return (
+        <>
+        <button
+            type="button"
+            className="theme-quick-toggle"
+            aria-label={`Switch appearance; current setting is ${theme}`}
+            title="Switch appearance"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        >
+            {theme === 'dark' ? '☀' : '☾'}
+        </button>
         <nav className="bottom-navigation" aria-label="Main navigation">
             {items.map(item => (
                 <button
@@ -1409,35 +1409,28 @@ function BottomNavigation({ currentPage, onNavigate }) {
                 </button>
             ))}
         </nav>
+        </>
     );
 }
 
 function App() {
     const [session, setSession] = useState(getSavedSession);
     const [currentPage, setCurrentPage] = useState('dashboard');
-    const skipNextHistoryPush = useRef(false);
+    const [theme, setTheme] = useState(() => localStorage.getItem('driverManagerTheme') || 'system');
 
-    // Keep React screen navigation in browser history so Android's system Back
-    // button returns to the previous in-app screen instead of closing the PWA.
     useEffect(() => {
-        window.history.replaceState({ ...(window.history.state || {}), driverManagerPage: 'dashboard' }, '', window.location.href);
-        const handlePopState = event => {
-            const previousPage = event.state?.driverManagerPage || 'dashboard';
-            skipNextHistoryPush.current = true;
-            setCurrentPage(previousPage);
-            if (previousPage !== 'add-ride') setSelectedAssignment(null);
+        const applyTheme = () => {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const resolved = theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme;
+            document.documentElement.setAttribute('data-theme', resolved);
+            document.documentElement.setAttribute('data-theme-preference', theme);
+            localStorage.setItem('driverManagerTheme', theme);
         };
-        window.addEventListener('popstate', handlePopState);
-        return () => window.removeEventListener('popstate', handlePopState);
-    }, []);
-
-    useEffect(() => {
-        if (skipNextHistoryPush.current) {
-            skipNextHistoryPush.current = false;
-            return;
-        }
-        window.history.pushState({ driverManagerPage: currentPage }, '', window.location.href);
-    }, [currentPage]);
+        applyTheme();
+        const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        if (media && media.addEventListener) media.addEventListener('change', applyTheme);
+        return () => { if (media && media.removeEventListener) media.removeEventListener('change', applyTheme); };
+    }, [theme]);
     const [selectedAssignment, setSelectedAssignment] = useState(null);
     const [statementAccount, setStatementAccount] = useState(null);
 
@@ -1586,17 +1579,26 @@ function App() {
                     <button onClick={() => navigate('quotations')}>Quotations <span>›</span></button>
                     <button onClick={() => navigate('assignments')}>Service Assignments <span>›</span></button>
                 </section>
+                <section className="dashboard-section theme-settings">
+                    <h3>Appearance</h3>
+                    <p>Choose how Driver Manager looks on this device.</p>
+                    <div className="theme-choice-group" role="group" aria-label="Appearance preference">
+                        <button type="button" className={theme === 'light' ? 'selected' : ''} onClick={() => setTheme('light')}>☀ Light</button>
+                        <button type="button" className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')}>☾ Dark</button>
+                        <button type="button" className={theme === 'system' ? 'selected' : ''} onClick={() => setTheme('system')}>▣ System</button>
+                    </div>
+                </section>
             </main>
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
         </>);
     }
 
     if (session && currentPage === 'add-ride') {
-        return <><AddRide onBack={() => { setSelectedAssignment(null); setCurrentPage(selectedAssignment ? 'assignments' : 'dashboard'); }} serviceSession={selectedAssignment} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} /></>;
+        return <><AddRide onBack={() => { setSelectedAssignment(null); setCurrentPage(selectedAssignment ? 'assignments' : 'dashboard'); }} serviceSession={selectedAssignment} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} /></>;
     }
 
     if (session && currentPage === 'assignments') {
-        return <><ServiceAssignmentsPage session={session} onBack={() => setCurrentPage('dashboard')} onSessionExpired={handleLogout} onRecordRide={assignment => { setSelectedAssignment(assignment); setCurrentPage('add-ride'); }} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} /></>;
+        return <><ServiceAssignmentsPage session={session} onBack={() => setCurrentPage('dashboard')} onSessionExpired={handleLogout} onRecordRide={assignment => { setSelectedAssignment(assignment); setCurrentPage('add-ride'); }} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} /></>;
     }
 
     if (session && currentPage === 'daily-accounts') {
@@ -1607,7 +1609,7 @@ function App() {
                 onBack={() => setCurrentPage('dashboard')}
                 onSessionExpired={handleLogout}
             />
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
             </>
         );
     }
@@ -1621,13 +1623,13 @@ function App() {
                 onSessionExpired={handleLogout}
                 onViewStatement={account => { setStatementAccount(account); setCurrentPage('account-statement'); }}
             />
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
             </>
         );
     }
 
     if (session && currentPage === 'account-statement') {
-        return <><AccountStatementPage session={session} account={statementAccount} onBack={() => setCurrentPage('accounts')} onSessionExpired={handleLogout} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} /></>;
+        return <><AccountStatementPage session={session} account={statementAccount} onBack={() => setCurrentPage('accounts')} onSessionExpired={handleLogout} /><BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} /></>;
     }
 
     if (session && currentPage === 'invoices') {
@@ -1638,7 +1640,7 @@ function App() {
                 onBack={() => setCurrentPage('dashboard')}
                 onSessionExpired={handleLogout}
             />
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
             </>
         );
     }
@@ -1651,7 +1653,7 @@ function App() {
                 onBack={() => setCurrentPage('dashboard')}
                 onSessionExpired={handleLogout}
             />
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
             </>
         );
     }
@@ -1856,7 +1858,7 @@ function App() {
                 </div>
                 <p className="coming-soon">Driver Manager business management system.</p>
             </section>
-            <BottomNavigation currentPage={currentPage} onNavigate={navigate} />
+            <BottomNavigation currentPage={currentPage} onNavigate={navigate} theme={theme} setTheme={setTheme} />
         </main>
     );
 }

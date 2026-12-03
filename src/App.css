@@ -336,3 +336,145 @@
 @media (min-width: 701px) {
     .bottom-navigation { display: none; }
 }
+
+/* DRIVER MANAGER FINANCE EDITION — theme-only visual layer */
+:root {
+    --dm-forest: #123c32;
+    --dm-emerald: #16845b;
+    --dm-mint: #e9f5ef;
+    --dm-gold: #d6ad62;
+    --dm-page: #f2f6f3;
+    --dm-surface: #ffffff;
+    --dm-text: #18332b;
+    --dm-muted: #718078;
+    --dm-border: #dfe9e3;
+    --dm-shadow: 0 10px 26px rgba(18, 60, 50, .075);
+}
+
+html[data-theme] body { background: var(--dm-page); color: var(--dm-text); }
+.dashboard-page { background: var(--dm-page); color: var(--dm-text); }
+.dashboard-header {
+    background: var(--dm-forest);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(18, 60, 50, .16);
+}
+.dashboard-header h1 { color: #fff; }
+.dashboard-header p { color: #d4e6dc; }
+.dashboard-welcome h2, .dashboard-section h3 { color: var(--dm-forest); }
+.stat-card, .dashboard-section, .login-card {
+    background: var(--dm-surface);
+    border-color: var(--dm-border);
+    box-shadow: var(--dm-shadow);
+    border-radius: 15px;
+}
+.stat-card strong { color: var(--dm-forest); }
+.logout-button {
+    border-color: rgba(255,255,255,.28);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+.quick-actions button, .more-menu button {
+    border-color: var(--dm-border);
+    background: var(--dm-mint);
+    color: var(--dm-forest);
+    border-radius: 12px;
+}
+.login-page { background: var(--dm-page); }
+.brand-icon, .login-button { background: var(--dm-emerald); }
+.brand h1 { color: var(--dm-forest); }
+.login-button { box-shadow: 0 6px 14px rgba(22,132,91,.2); }
+.form-group input:focus { outline-color: #b8dfcb; border-color: var(--dm-emerald); }
+.remember-option input { accent-color: var(--dm-emerald); }
+.bottom-navigation {
+    background: var(--dm-surface);
+    border-top-color: var(--dm-border);
+    box-shadow: 0 -6px 22px rgba(18,60,50,.09);
+}
+.bottom-nav-item.active { color: var(--dm-emerald); background: var(--dm-mint); }
+.theme-quick-toggle {
+    position: fixed;
+    z-index: 1100;
+    top: 15px;
+    right: 112px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 12px;
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+.theme-settings { margin-top: 18px; }
+.theme-settings > p { color: var(--dm-muted); margin-top: -4px; }
+.theme-choice-group { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; }
+.theme-choice-group button {
+    min-height: 44px;
+    border: 1px solid var(--dm-border);
+    border-radius: 11px;
+    background: var(--dm-page);
+    color: var(--dm-text);
+    font: inherit;
+    font-weight: 600;
+}
+.theme-choice-group button.selected {
+    border-color: var(--dm-emerald);
+    background: var(--dm-mint);
+    color: var(--dm-forest);
+    box-shadow: inset 0 0 0 1px var(--dm-emerald);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --dm-page: #101c19;
+    --dm-surface: #1c2b26;
+    --dm-text: #e7f0eb;
+    --dm-muted: #a9b9b0;
+    --dm-border: #30453b;
+    --dm-mint: #203b30;
+    --dm-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .dashboard-page,
+html[data-theme="dark"] .login-page { background: var(--dm-page); color: var(--dm-text); }
+html[data-theme="dark"] .dashboard-header { background: #123c32; }
+html[data-theme="dark"] .dashboard-welcome h2,
+html[data-theme="dark"] .dashboard-section h3,
+html[data-theme="dark"] .stat-card strong,
+html[data-theme="dark"] .brand h1 { color: #dceee4; }
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .dashboard-section,
+html[data-theme="dark"] .login-card { background: var(--dm-surface); border-color: var(--dm-border); color: var(--dm-text); }
+html[data-theme="dark"] .stat-card span,
+html[data-theme="dark"] .dashboard-welcome p,
+html[data-theme="dark"] .coming-soon,
+html[data-theme="dark"] .theme-settings > p { color: var(--dm-muted); }
+html[data-theme="dark"] .logout-button { background: rgba(255,255,255,.1); color: #fff; border-color: #557365; }
+html[data-theme="dark"] .quick-actions button,
+html[data-theme="dark"] .more-menu button,
+html[data-theme="dark"] .theme-choice-group button { background: #203b30; border-color: var(--dm-border); color: #e7f0eb; }
+html[data-theme="dark"] .theme-choice-group button.selected { background: #285640; border-color: #4aa77c; color: #fff; }
+html[data-theme="dark"] .bottom-navigation { background: #17251f; border-color: #30453b; }
+html[data-theme="dark"] .bottom-nav-item { color: #a9b9b0; }
+html[data-theme="dark"] .bottom-nav-item.active { color: #8bd3ad; background: #203b30; }
+html[data-theme="dark"] .login-card { box-shadow: 0 12px 32px rgba(0,0,0,.24); }
+html[data-theme="dark"] .welcome h2,
+html[data-theme="dark"] .form-group > label { color: #e7f0eb; }
+html[data-theme="dark"] .welcome p,
+html[data-theme="dark"] .page-footer,
+html[data-theme="dark"] .security-note { color: #a9b9b0; }
+html[data-theme="dark"] .form-group input { background: #14221d; color: #e7f0eb; border-color: #40574b; }
+html[data-theme="dark"] .show-password { background: #203b30; color: #e7f0eb; border-color: #40574b; }
+html[data-theme="dark"] .page-footer p { color: #dceee4; }
+html[data-theme="dark"] .theme-quick-toggle { background: rgba(0,0,0,.18); }
+
+@media (max-width: 480px) {
+    .dashboard-header { padding: 16px; }
+    .theme-quick-toggle { top: 12px; right: 100px; width: 36px; height: 36px; }
+    .theme-choice-group { gap: 6px; }
+    .theme-choice-group button { font-size: 12px; }
+}
