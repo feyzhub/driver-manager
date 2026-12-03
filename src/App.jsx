@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import AddRide from './AddRide';
 
@@ -176,7 +176,17 @@ function DailyAccounts({ session, onBack, onSessionExpired }) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {[...data.rides].reverse().map(ride => (
+                                            {(data.rides.some(ride => ride.createdAt || ride.createdTimestamp || ride.entryTimestamp || ride.addedAt || ride.timestamp) ? [...data.rides].sort((a, b) => {
+                                                const getAddedTime = ride => {
+                                                    const value = ride.createdAt || ride.createdTimestamp || ride.entryTimestamp || ride.addedAt || ride.timestamp;
+                                                    if (!value) return null;
+                                                    const parsed = typeof value === 'number' ? value : Date.parse(value);
+                                                    return Number.isFinite(parsed) ? parsed : null;
+                                                };
+                                                const aTime = getAddedTime(a);
+                                                const bTime = getAddedTime(b);
+                                                return aTime !== null && bTime !== null ? bTime - aTime : 0;
+                                            }) : [...data.rides].reverse()).map(ride => (
                                                 <tr key={ride.transactionId}>
                                                     <td style={styles.td}>
                                                         <strong>{ride.accountName}</strong>
@@ -1405,6 +1415,29 @@ function BottomNavigation({ currentPage, onNavigate }) {
 function App() {
     const [session, setSession] = useState(getSavedSession);
     const [currentPage, setCurrentPage] = useState('dashboard');
+    const skipNextHistoryPush = useRef(false);
+
+    // Keep React screen navigation in browser history so Android's system Back
+    // button returns to the previous in-app screen instead of closing the PWA.
+    useEffect(() => {
+        window.history.replaceState({ ...(window.history.state || {}), driverManagerPage: 'dashboard' }, '', window.location.href);
+        const handlePopState = event => {
+            const previousPage = event.state?.driverManagerPage || 'dashboard';
+            skipNextHistoryPush.current = true;
+            setCurrentPage(previousPage);
+            if (previousPage !== 'add-ride') setSelectedAssignment(null);
+        };
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
+    useEffect(() => {
+        if (skipNextHistoryPush.current) {
+            skipNextHistoryPush.current = false;
+            return;
+        }
+        window.history.pushState({ driverManagerPage: currentPage }, '', window.location.href);
+    }, [currentPage]);
     const [selectedAssignment, setSelectedAssignment] = useState(null);
     const [statementAccount, setStatementAccount] = useState(null);
 
