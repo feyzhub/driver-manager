@@ -1,0 +1,26 @@
+DRIVER MANAGER - DESKTOP TEST COPY
+
+This is a separate development copy. It does not replace the live testing website.
+It keeps the existing backend endpoint configured in the source code. Do not use this copy for live work until the desktop build and functional tests are completed.
+
+CHANGES IN THIS COPY
+- Adds a mobile bottom navigation bar: Home, Add Ride, Daily, Accounts, and More.
+- Adds a More page with links to Invoices, Quotations, and Service Assignments.
+- Fixes assignment ride descriptions so the assignment/session name is not automatically saved as the ride description. Enter the actual ride description (for example, Buggy Trip) in the Description / Destination field.
+
+DESKTOP TESTING (Windows)
+1. Install Node.js (use a current LTS release compatible with the Vite version in package.json).
+2. Open this folder in Visual Studio Code or a terminal.
+3. Run: npm ci
+4. Run: npm run dev
+5. Open the local address printed by Vite.
+6. After testing, run: npm run build
+
+IMPORTANT BUILD STATUS
+The JSX source files passed a syntax/transpilation check during preparation. A full Vite build could not be completed in the preparation environment because the dependency installation could not finish and Vite/React were not present in its incomplete node_modules folder. Run the commands above on the Windows test machine to complete dependency installation and verify the production build.
+
+DATA SAFETY
+- This copy does not include a database export and does not alter the Google Sheet.
+- The frontend is configured to use the existing Driver Manager API endpoint.
+- Use test records only while testing, because actions performed from this copy can write to the same live Google Sheet/backend.
+- Do not replace the live website with this copy until it has been tested and approved.

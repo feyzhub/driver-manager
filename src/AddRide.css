@@ -1,0 +1,175 @@
+
+.ride-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    padding: 28px 20px 50px;
+    color: #172033;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ride-header,
+.ride-form {
+    max-width: 720px;
+    margin: auto;
+}
+
+.back-button {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.ride-header h1 {
+    margin: 20px 0 5px;
+    font-size: 26px;
+}
+
+.ride-header p {
+    margin: 0 0 25px;
+    color: #8490a3;
+    font-size: 14px;
+}
+
+.ride-section {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 17px;
+}
+
+    .ride-section h2 {
+        margin: 0 0 22px;
+        font-size: 17px;
+    }
+
+    .ride-section label {
+        display: block;
+        margin: 17px 0 8px;
+        color: #344054;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .ride-section input,
+    .ride-section select,
+    .ride-section textarea {
+        width: 100%;
+        min-height: 45px;
+        border: 1px solid #dfe5ee;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 14px;
+        color: #172033;
+        background: white;
+        outline: none;
+    }
+
+        .ride-section input:focus,
+        .ride-section select:focus,
+        .ride-section textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+        }
+
+    .ride-section textarea {
+        resize: vertical;
+    }
+
+.ride-time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ride-total {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 23px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .ride-total span {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .ride-total strong {
+        font-size: 24px;
+        color: #2563eb;
+    }
+
+    .ride-total small {
+        color: #64748b;
+    }
+
+.ride-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+    .ride-actions button {
+        padding: 13px 23px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+.cancel-ride {
+    border: 1px solid #dfe5ee;
+    background: white;
+    color: #344054;
+}
+
+.save-ride {
+    border: none;
+    background: #2563eb;
+    color: white;
+}
+
+@media (max-width: 500px) {
+    .ride-page {
+        padding: 20px 14px 35px;
+    }
+
+    .ride-section {
+        padding: 19px;
+    }
+
+    .ride-time-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ride-actions button {
+        flex: 1;
+        padding: 13px 10px;
+    }
+}
+
+.ride-success {
+    padding: 13px 15px;
+    margin: 15px 0;
+    background: #ecfdf3;
+    color: #167a43;
+    border: 1px solid #b7ebc9;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.save-ride:disabled,
+.cancel-ride:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+

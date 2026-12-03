@@ -1,0 +1,26 @@
+{
+  "id": "/driver-manager/",
+  "name": "Driver Manager",
+  "short_name": "Driver Manager",
+  "description": "Business and ride management for Thulusdhoo",
+  "start_url": "/driver-manager/",
+  "scope": "/driver-manager/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f7fb",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "/driver-manager/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/driver-manager/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
