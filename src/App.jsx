@@ -1378,8 +1378,8 @@ function ServiceAssignmentsPage({ session, onBack, onSessionExpired, onRecordRid
 function BottomNavigation({ currentPage, onNavigate, theme, setTheme }) {
     const items = [
         { id: 'dashboard', label: 'Home', symbol: '⌂' },
-        { id: 'add-ride', label: 'Add Ride', symbol: '+' },
         { id: 'daily-accounts', label: 'Daily', symbol: '▦' },
+        { id: 'add-ride', label: 'Add Ride', symbol: '+' },
         { id: 'accounts', label: 'Accounts', symbol: '♙' },
         { id: 'more', label: 'More', symbol: '•••' }
     ];
@@ -1400,7 +1400,7 @@ function BottomNavigation({ currentPage, onNavigate, theme, setTheme }) {
                 <button
                     key={item.id}
                     type="button"
-                    className={currentPage === item.id || (item.id === 'more' && ['invoices', 'quotations', 'assignments', 'account-statement'].includes(currentPage)) ? 'bottom-nav-item active' : 'bottom-nav-item'}
+                    className={`bottom-nav-item${currentPage === item.id || (item.id === 'more' && ['invoices', 'quotations', 'assignments', 'account-statement'].includes(currentPage)) ? ' active' : ''}${item.id === 'add-ride' ? ' bottom-nav-add' : ''}`}
                     aria-current={currentPage === item.id ? 'page' : undefined}
                     onClick={() => onNavigate(item.id)}
                 >

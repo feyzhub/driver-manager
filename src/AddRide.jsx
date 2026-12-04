@@ -240,19 +240,24 @@ function AddRide({ onBack, serviceSession = null }) {
                         </div>
                     )}
                     <label>Account type</label>
-                    <select
-                        value={form.accountType}
-                        onChange={e => changeAccountType(e.target.value)}
-                        disabled={saving || !!serviceSession}
-                    >
-                        <option value="Guesthouse">Guesthouse</option>
-                        <option value="Government / Organisation">
-                            Government / Organisation
-            </option>
-                        <option value="Private Customer">
-                            Private Customer
-            </option>
-                    </select>
+                    <div className="ride-option-grid customer-option-grid" role="group" aria-label="Customer type">
+                        {[
+                            { value: 'Guesthouse', label: 'Guesthouse' },
+                            { value: 'Private Customer', label: 'Private' },
+                            { value: 'Government / Organisation', label: 'Government' }
+                        ].map(option => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                className={`ride-option${form.accountType === option.value ? ' selected' : ''}`}
+                                aria-pressed={form.accountType === option.value}
+                                onClick={() => changeAccountType(option.value)}
+                                disabled={saving || !!serviceSession}
+                            >
+                                {option.label}
+                            </button>
+                        ))}
+                    </div>
 
                     {guesthouse ? (
                         <>
@@ -306,22 +311,23 @@ function AddRide({ onBack, serviceSession = null }) {
                     <h2>Service details</h2>
 
                     <label>Service type</label>
-                    <select
-                        value={form.serviceType}
-                        onChange={e => update('serviceType', e.target.value)}
-                    >
-                        {guesthouse ? (
-                            <>
-                                <option value="Arrival">Arrival</option>
-                                <option value="Departure">Departure</option>
-                            </>
-                        ) : (
-                                <>
-                                    <option value="Individual">Individual ride</option>
-                                    <option value="Hourly">Hourly service</option>
-                                </>
-                            )}
-                    </select>
+                    <div className="ride-option-grid service-option-grid" role="group" aria-label="Service type">
+                        {(guesthouse
+                            ? [{ value: 'Arrival', label: 'Arrival' }, { value: 'Departure', label: 'Departure' }]
+                            : [{ value: 'Individual', label: 'Trip' }, { value: 'Hourly', label: 'Hour' }]
+                        ).map(option => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                className={`ride-option${form.serviceType === option.value ? ' selected' : ''}`}
+                                aria-pressed={form.serviceType === option.value}
+                                onClick={() => update('serviceType', option.value)}
+                                disabled={saving}
+                            >
+                                {option.label}
+                            </button>
+                        ))}
+                    </div>
 
                     <label>Service date</label>
                     <input
@@ -392,14 +398,24 @@ function AddRide({ onBack, serviceSession = null }) {
                     <h2>Payment</h2>
 
                     <label>Payment status</label>
-                    <select
-                        value={form.paymentStatus}
-                        onChange={e => update('paymentStatus', e.target.value)}
-                    >
-                        <option value="Unpaid">Unpaid</option>
-                        <option value="Partially Paid">Partially Paid</option>
-                        <option value="Paid">Paid</option>
-                    </select>
+                    <div className="ride-option-grid payment-option-grid" role="group" aria-label="Payment status">
+                        {[
+                            { value: 'Paid', label: 'Paid' },
+                            { value: 'Partially Paid', label: 'Partial' },
+                            { value: 'Unpaid', label: 'Unpaid' }
+                        ].map(option => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                className={`ride-option payment-option payment-${option.value.toLowerCase().replace(' ', '-')}${form.paymentStatus === option.value ? ' selected' : ''}`}
+                                aria-pressed={form.paymentStatus === option.value}
+                                onClick={() => update('paymentStatus', option.value)}
+                                disabled={saving}
+                            >
+                                {option.label}
+                            </button>
+                        ))}
+                    </div>
 
                     {form.paymentStatus === 'Partially Paid' && (
                         <>
